@@ -4,6 +4,7 @@ import Navbar from './components/Navbar';
 import UploadPage from './pages/UploadPage';
 import ResultPage from './pages/ResultPage';
 import VerificationPage from './pages/VerificationPage';
+import ScanPage from './pages/ScanPage';
 
 function App() {
   return (
@@ -15,6 +16,7 @@ function App() {
             <Route path="/" element={<UploadPage />} />
             <Route path="/result/:symbolNo" element={<ResultPage />} />
             <Route path="/verify/:id" element={<VerificationPage />} />
+            <Route path="/scan" element={<ScanPage />} />
           </Routes>
         </main>
       </div>

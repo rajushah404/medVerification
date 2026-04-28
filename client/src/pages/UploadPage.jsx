@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
-import { Upload, FileUp, CheckCircle, AlertCircle } from 'lucide-react';
+import { Upload, FileUp, CheckCircle, AlertCircle, QrCode } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 const UploadPage = () => {
@@ -125,6 +125,20 @@ const UploadPage = () => {
           style={{ width: '100%', padding: '1rem' }}
         >
           {loading ? 'Processing...' : 'Upload & Generate Report'}
+        </button>
+
+        <div style={{ position: 'relative', textAlign: 'center', margin: '1rem 0' }}>
+          <hr style={{ border: 'none', borderTop: '1px solid var(--border)' }} />
+          <span style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', background: 'white', padding: '0 1rem', color: 'var(--text-muted)', fontSize: '0.8rem' }}>OR</span>
+        </div>
+
+        <button 
+          type="button" 
+          className="btn" 
+          style={{ width: '100%', padding: '1rem', background: 'rgba(37, 99, 235, 0.05)', color: 'var(--primary)', border: '1px solid rgba(37, 99, 235, 0.1)' }}
+          onClick={() => navigate('/scan')}
+        >
+          <QrCode size={20} /> Scan Existing QR Code
         </button>
       </form>
     </motion.div>
